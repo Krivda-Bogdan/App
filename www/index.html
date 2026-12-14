@@ -28,11 +28,12 @@ main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
 h1{font-size:22px;margin:4px 0 14px;letter-spacing:.2px}
 h2{font-size:17px;margin:26px 0 10px}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.seg button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.seg button{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:10px 8px;font:inherit;text-align:left;cursor:pointer;min-height:56px;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.seg button:active,button.btn:active{transform:scale(.98)}
 .seg button b{display:block;font-size:16px}
 .seg button span{color:var(--muted);font-size:13px}
 .seg button[aria-pressed="true"]{border-color:var(--amber);box-shadow:inset 0 -4px 0 var(--amber)}
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-top:14px;padding:16px 16px 14px}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-top:14px;padding:16px 16px 14px;box-shadow:0 6px 22px rgba(10,18,26,.08);transition:box-shadow .18s ease}
 .hero h2{margin:0 0 2px}
 .gauge{display:block;margin:6px auto 0;width:min(100%,300px)}
 .gtxt{text-anchor:middle;fill:var(--ink)}
@@ -42,12 +43,12 @@ h2{font-size:17px;margin:26px 0 10px}
 .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:12px}
 label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:4px;flex:1;min-width:130px}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
-button.btn{font:inherit;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--amber);color:var(--onacc);font-weight:700;cursor:pointer}
+button.btn{font:inherit;border:0;border-radius:10px;padding:10px 16px;min-height:44px;background:var(--amber);color:var(--onacc);font-weight:700;cursor:pointer;transition:transform .14s ease,filter .14s ease,box-shadow .14s ease}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .chk{flex-direction:row;align-items:center;color:var(--ink);font-size:15px;min-width:0;margin-top:12px}
 .chk input{width:22px;min-height:22px;height:22px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 18px rgba(10,18,26,.07);transition:box-shadow .18s ease}
 .spec{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-top:1px solid var(--line)}
 .spec:first-child{border-top:0}
 .spec span:first-child{color:var(--muted);flex:0 0 38%}
@@ -65,7 +66,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .act{margin-top:8px}
 .act button{padding:6px 12px;min-height:38px}
 .note{color:var(--muted);font-size:13px;margin-top:18px}
-.part-number{font-weight:700;letter-spacing:.3px;overflow-wrap:anywhere}
+.part-number{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;font-weight:700;letter-spacing:.2px;overflow-wrap:anywhere;padding:3px 7px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
 .part-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .part-actions button{min-height:34px;padding:5px 9px;font-size:13px}
 .log div{padding:9px 14px;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px}
@@ -107,12 +108,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   overflow:hidden;
   border:1px solid var(--line);
   background-color:#273139;
-  background-image:linear-gradient(135deg,rgba(20,24,29,.18),rgba(20,24,29,.82)),var(--car-photo);
+  background-image:linear-gradient(110deg,rgba(8,12,16,.22) 5%,rgba(8,12,16,.82) 100%),var(--car-photo);
   background-size:cover;
   background-position:center;
   isolation:isolate;
   display:flex;
   align-items:flex-end;
+}
+.car-hero:not(.no-photo):before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(110deg,rgba(8,12,16,.22) 5%,rgba(8,12,16,.82) 100%);
+  pointer-events:none;
 }
 .car-hero-image{
   position:absolute;
@@ -162,6 +171,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   opacity:.7;
 }
 .car-hero-content{
+  position:relative;
+  z-index:1;
   width:100%;
   padding:18px;
   color:#fff;
@@ -432,75 +443,182 @@ var INFO={
  vw_tiguan:{country:"Германия",price:[600000,6500000]},
  vw_touareg:{country:"Словакия",price:[1000000,9000000]}
 };
-var PART_DATA={
- solaris:"Фильтр масляный|26300-35503;Фильтр воздушный|28113-1R000;Фильтр салона|97133-1R000;Свечи зажигания (комплект)|18849-10090;Колодки тормозные передние|58101-1RA00;Колодки тормозные задние|58302-1RA00;Ремень поликлиновой|25212-2B000;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-40;Фильтр топливный|31112-1R000;Масло трансмиссионное (МКПП)|04300-00110",
- rio:"Фильтр масляный|26300-35503;Фильтр воздушный|28113-1R100;Фильтр салона|97133-1R000;Свечи зажигания (комплект)|18849-10090;Колодки тормозные передние|58101-1RA00;Колодки тормозные задние|58302-1RA00;Ремень поликлиновой|25212-2B000;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-40;Фильтр топливный|31112-1R000",
- largus:"Фильтр масляный|8200768913;Фильтр воздушный|8200431464;Фильтр салона|8200431465;Свечи зажигания (комплект)|22401-95F0B;Колодки тормозные передние|41060-00Q0A;Ремень ГРМ (комплект)|130C17529R;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-40;Жидкость ГУР|8200779093;Фильтр топливный|16400-00Q0A",
- logan:"Фильтр масляный|8200768913;Фильтр воздушный|8200431464;Фильтр салона|8200431465;Свечи зажигания (комплект)|22401-95F0B;Колодки тормозные передние|41060-00Q0A;Ремень ГРМ (комплект)|130C17529R;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-40;Жидкость ГУР|8200779093",
- polo:"Фильтр масляный|03C115561H;Фильтр воздушный|6R0129620;Фильтр салона|6R0819653;Свечи зажигания (комплект)|04C905616;Колодки тормозные передние|6R0698151;Ремень поликлиновой|03C260849;Жидкость тормозная|DOT-4;Антифриз|G12++;Масло моторное|5W-40",
- niva:"Фильтр масляный|2101-1012005;Фильтр воздушный|2121-1109080;Фильтр топливный|2101-1117010;Свечи зажигания (комплект)|А17ДВРМ;Колодки тормозные передние|2101-3501080;Колодки тормозные задние|2101-3502080;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-40",
- sandero:"Фильтр масляный|8200768913;Фильтр воздушный|8200431464;Фильтр салона|8200431465;Свечи зажигания (комплект)|22401-95F0B;Колодки тормозные передние|41060-00Q0A;Ремень ГРМ (комплект)|130C17529R;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-40",
- lacetti:"Фильтр масляный|25181616;Фильтр воздушный|96536697;Фильтр салона|96539637;Свечи зажигания (комплект)|96130723;Колодки тормозные передние|96273717;Ремень ГРМ (комплект)|96417182;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-30;Фильтр топливный|96537147",
- lanos:"Фильтр масляный|25181616;Фильтр воздушный|96182248;Свечи зажигания (комплект)|96130723;Колодки тормозные передние|96273717;Ремень ГРМ (комплект)|96183354;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-30;Масло трансмиссионное (МКПП)|75W-90",
- octavia:"Фильтр масляный|03C115561H;Фильтр воздушный|1K0129620;Фильтр салона|1K0819653;Свечи зажигания (комплект)|06H905601A;Колодки тормозные передние|1K0698151;Жидкость тормозная|DOT-4;Антифриз|G12++;Масло моторное|5W-40",
- corolla:"Фильтр масляный|90915-YZZE1;Фильтр воздушный|17801-0D040",
- qashqai:"Фильтр масляный|15208-65F0A;Фильтр салона|27277-1KA0A;Свечи зажигания (комплект)|22401-JA01B;Колодки тормозные передние|D1060-JD00A;Жидкость тормозная|DOT-4;Антифриз|Coolant;Масло моторное|5W-30",
- ceed:"Фильтр масляный|26300-35503;Фильтр салона|97133-1R000;Свечи зажигания (комплект)|18849-10090",
- xray:"Фильтр масляный|8200768913;Фильтр салона|27277-1KA0A;Колодки тормозные передние|41060-00Q0A",
- kalina:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- priora:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- almera:"Фильтр масляный|15208-65F0A;Фильтр салона|27277-1KA0A;Колодки тормозные передние|D1060-JD00A",
- duster:"Фильтр масляный|8200768913;Фильтр воздушный|8200431464;Фильтр салона|8200431465",
- haval_jolion:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- haval_f7:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- haval_h5:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- haval_dargo:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- gac_gs8:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- gac_gs3:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- omoda_c5:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- geely_coolray:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- geely_atlas:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- geely_monjaro:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- chery_tiggo7:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- chery_tiggo8:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A;Свечи зажигания (комплект)|3707100XGW01A",
- exeed_tx:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- jaecoo_j7:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- tank300:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- jetour_dashing:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- changan_cs35:"Фильтр масляный|1017100XGW01A;Фильтр салона|8104100XGW01A",
- bmw_3:"Фильтр масляный|11427541827;Фильтр салона|64319195193;Свечи зажигания (комплект)|12120039664",
- bmw_x5:"Фильтр масляный|11427541827;Фильтр салона|64319195193;Свечи зажигания (комплект)|12120039664",
- mercedes_c:"Фильтр масляный|2711800009;Фильтр салона|2048300018;Свечи зажигания (комплект)|0041594903",
- mercedes_e:"Фильтр масляный|2711800009;Фильтр салона|2128300018;Свечи зажигания (комплект)|0041594903",
- mercedes_glc:"Фильтр масляный|2711800009;Фильтр салона|2538300000",
- vw_tiguan:"Фильтр масляный|03C115561H;Фильтр салона|1K0819653;Свечи зажигания (комплект)|06H905601A",
- vw_touareg:"Фильтр масляный|03C115561H;Фильтр салона|7P0819653;Свечи зажигания (комплект)|06H905601A",
- vaz2101:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- vaz2106:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- vaz2107:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- vaz2108:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- vaz2109:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ",
- vaz2110:"Фильтр масляный|2101-1012005;Фильтр воздушный|2101-1109080;Свечи зажигания (комплект)|А17ДВРМ"
-};
+var PART_DATA={};
+function definePartData(models,rows){
+ var value=rows.map(function(row){return row[0]+"|"+row[1];}).join(";");
+ models.forEach(function(model){PART_DATA[model]=value;});
+}
+definePartData(["solaris","rio"],[
+ ["Фильтр масляный","26300-35503"],["Фильтр воздушный","28113-1R100"],["Фильтр салона","97133-1R000"],
+ ["Свечи зажигания (комплект)","18855-10060"],["Колодки тормозные передние","58101-1RA00"],
+ ["Колодки тормозные задние","58302-1RA00"],["Ремень поликлиновой","25212-2B000"],["Фильтр топливный","31112-1R000"]
+]);
+definePartData(["i30"],[
+ ["Фильтр масляный","26300-35503"],["Фильтр воздушный","28113-2H000"],["Фильтр салона","97133-2H001"],
+ ["Свечи зажигания (комплект)","18855-10060"],["Колодки тормозные передние","58101-2LA00"]
+]);
+definePartData(["ceed"],[
+ ["Фильтр масляный","26300-35503"],["Фильтр воздушный","28113-2H000"],["Фильтр салона","97133-2H001"],
+ ["Свечи зажигания (комплект)","18855-10060"],["Колодки тормозные передние","58101-1HA00"]
+]);
+definePartData(["granta","kalina"],[
+ ["Фильтр масляный","2108-1012005-08"],["Фильтр воздушный","2112-1109080-82"],
+ ["Свечи зажигания (комплект)","А17ДВРМ (8V) / АУ17ДВРМ (16V)"],
+ ["Колодки тормозные передние","2108-3501080"],["Ремень ГРМ (16V)","21126-1006040"]
+]);
+definePartData(["priora"],[
+ ["Фильтр масляный","2108-1012005-08"],["Фильтр воздушный","2112-1109080-82"],
+ ["Фильтр салона","2170-8122010"],["Свечи зажигания (комплект)","А17ДВРМ (8V) / АУ17ДВРМ (16V)"],
+ ["Колодки тормозные передние","2108-3501080"],["Ремень ГРМ (16V)","21126-1006040"]
+]);
+definePartData(["vesta"],[
+ ["Фильтр масляный","2108-1012005-08"],["Фильтр воздушный","8450033130"],
+ ["Фильтр салона","272773277R / 8450007723"],["Свечи зажигания (комплект)","АУ17ДВРМ"],
+ ["Колодки тормозные передние","410605536R / 8450006825"],["Ремень ГРМ","21129-1006040"]
+]);
+definePartData(["xray"],[
+ ["Фильтр масляный","2108-1012005-08"],["Фильтр воздушный","8450033130"],
+ ["Фильтр салона","272773277R / 8450007723"],["Свечи зажигания (комплект)","АУ17ДВРМ"],
+ ["Колодки тормозные передние","410605536R / 8450006825 / 41060-00Q0A"],["Ремень ГРМ","21129-1006040"]
+]);
+definePartData(["niva"],[
+ ["Фильтр масляный","2101-1012005"],["Фильтр воздушный","21214-1109080"],
+ ["Фильтр топливный","2123-1117010"],["Свечи зажигания (комплект)","А17ДВРМ"],
+ ["Колодки тормозные передние","2121-3501080"],["Колодки тормозные задние","2101-3502080"]
+]);
+definePartData(["vaz2101","vaz2106","vaz2107"],[
+ ["Фильтр масляный","2101-1012005"],["Фильтр воздушный","2101-1109080"],
+ ["Свечи зажигания (комплект)","А17ДВР / А17ДВРМ / АУ17ДВРМ"]
+]);
+definePartData(["vaz2108","vaz2109"],[
+ ["Фильтр масляный","2108-1012005-08"],["Фильтр воздушный","2108-1109080"],
+ ["Свечи зажигания (комплект)","А17ДВР / А17ДВРМ / АУ17ДВРМ"]
+]);
+definePartData(["vaz2110"],[
+ ["Фильтр масляный","2108-1012005-08"],["Фильтр воздушный","2112-1109080-82"],
+ ["Фильтр салона","2110-8122010"],["Свечи зажигания (комплект)","А17ДВР / А17ДВРМ / АУ17ДВРМ"]
+]);
+definePartData(["largus","logan","sandero","duster","almera"],[
+ ["Фильтр масляный","7700274177 / 8200768913"],
+ ["Фильтр воздушный","8200431051 (K4M) / 165467674R (Logan II / Sandero II / Duster)"],
+ ["Фильтр салона","272772835R"],["Свечи зажигания (комплект)","7700500155 / 22401-95F0B"],
+ ["Колодки тормозные передние","41060-00Q0A"],["Ремень ГРМ (K4M)","130C17529R"]
+]);
+definePartData(["lacetti"],[
+ ["Фильтр масляный","96395221 / 96458873"],["Фильтр воздушный","96553450"],
+ ["Фильтр салона","96554421"],["Свечи зажигания (комплект)","96130723"],
+ ["Колодки тормозные передние","96405129"],["Ремень ГРМ","96417177"]
+]);
+definePartData(["lanos"],[
+ ["Фильтр масляный","96395221 / 96458873"],["Фильтр воздушный","96182220"],
+ ["Свечи зажигания (комплект)","96130723"],["Колодки тормозные передние","96273708"],
+ ["Ремень ГРМ","96183354"]
+]);
+definePartData(["polo"],[
+ ["Фильтр масляный","03C115561H (CFNA) / 04E115561H (CWVA)"],["Фильтр воздушный","6R0129620"],
+ ["Фильтр салона","6R0819653"],["Свечи зажигания (комплект)","101905601F"],
+ ["Колодки тормозные передние","6R0698151"],["Ремень поликлиновой","03C260849A"]
+]);
+definePartData(["octavia"],[
+ ["Фильтр масляный","06A115561B"],["Фильтр воздушный","1K0129620D"],
+ ["Фильтр салона","1K1819653B"],["Свечи зажигания (комплект)","101000033AA"],
+ ["Колодки тормозные передние","1K0698151F"],["Ремень ГРМ","06A198119"]
+]);
+definePartData(["corolla"],[
+ ["Фильтр масляный","90915-YZZE1"],["Фильтр воздушный","17801-0D060"],
+ ["Фильтр салона","87139-02020"],["Свечи зажигания (комплект)","90919-01253"],
+ ["Колодки тормозные передние","04465-02220"]
+]);
+definePartData(["qashqai"],[
+ ["Фильтр масляный","15208-65F0A"],["Фильтр воздушный","16546-JD20B"],
+ ["Фильтр салона","27277-EN000"],["Свечи зажигания (комплект)","22401-CK81B"],
+ ["Колодки тормозные передние","D1060-JD00A"]
+]);
+definePartData(["haval_jolion"],[
+ ["Фильтр масляный","1017100-EG01 (143 л.с. 2WD) / 1017100XEB02 (150 л.с. 4WD)"],
+ ["Фильтр воздушный","1109104XGW02A"],["Фильтр салона","8104400ASZ08A"],
+ ["Свечи зажигания (комплект)","3707100XEG01B / 3707100XEB03"],["Колодки тормозные передние","3501123XGW02A"]
+]);
+definePartData(["haval_f7"],[
+ ["Фильтр масляный","1017100XEB02 (1.5T) / 1017100AEC01 (2.0T)"],
+ ["Фильтр воздушный","1109111XKY00A"],["Фильтр салона","8104400XKY28B"],
+ ["Свечи зажигания (комплект)","3707100WEC01"],["Колодки тормозные передние","3501171XGW01A"]
+]);
+definePartData(["haval_h5"],[
+ ["Фильтр масляный","1017100AEC01"],["Фильтр воздушный","1109111XKV08A"],
+ ["Фильтр салона","8104300XKR02A"]
+]);
+definePartData(["haval_dargo"],[
+ ["Фильтр масляный","1017100AEC01"],["Фильтр воздушный","1109101XKN01A"],
+ ["Фильтр салона","8104400XKZ96A"],["Свечи зажигания (комплект)","3707100XEN01"]
+]);
+definePartData(["tank300"],[
+ ["Фильтр масляный","1017100AEC01"],["Фильтр воздушный","1109111XKR02A"],
+ ["Фильтр салона","8104300XKR02A"],["Свечи зажигания (комплект)","3707100XEN01"]
+]);
+definePartData(["gac_gs3","gac_gs5"],[
+ ["Фильтр масляный","10110442010100"],["Фильтр салона","8105005ADUS030"]
+]);
+definePartData(["gac_gs8"],[
+ ["Фильтр масляный","10110442010100"],["Фильтр воздушный","2010003DRS0000M10"],
+ ["Фильтр салона","8105005ADUS030"]
+]);
+definePartData(["chery_tiggo7","chery_tiggo8","omoda_c5","exeed_tx","jaecoo_j7"],[
+ ["Фильтр масляный","480-1012010 (1.5T) / F4J16-1012010 (1.6T/2.0T)"],
+ ["Фильтр воздушный","151000079AA"],["Фильтр салона","T21-8107011"],
+ ["Свечи зажигания (комплект)","F4J16-3707010"]
+]);
+definePartData(["jetour_dashing"],[
+ ["Фильтр масляный","480-1012010 (1.5T) / F4J16-1012010 (1.6T/2.0T)"],
+ ["Фильтр воздушный","F08-1109111HD"],["Фильтр салона","T21-8107011"],
+ ["Свечи зажигания (комплект)","F4J16-3707010"]
+]);
+definePartData(["geely_coolray","geely_atlas"],[
+ ["Фильтр масляный","1056022300"],["Фильтр воздушный","2032050600 (Coolray) / 2032040300 (Atlas)"],
+ ["Фильтр салона","8022031200 (Coolray/Atlas Pro)"],
+ ["Свечи зажигания (комплект)","2036512100 (1.5T)"]
+]);
+definePartData(["geely_monjaro"],[
+ ["Фильтр масляный","1056022300"],["Фильтр воздушный","8888692140"],
+ ["Фильтр салона","31497285"],["Свечи зажигания (комплект)","8888481298"]
+]);
+definePartData(["changan_cs35"],[
+ ["Фильтр масляный","1012010-B01"],["Фильтр воздушный","1109110-B01"],
+ ["Фильтр салона","8119011-M01"]
+]);
+definePartData(["bmw_3","bmw_5","bmw_x5"],[
+ ["Фильтр масляный","11428575211 (B48/B47) / 11428583898 (B58) / 11427541827 (N20/N55)"],
+ ["Фильтр салона","64119382886 (G20/G30/G05) / 64119248294 (F15)"],
+ ["Свечи зажигания (комплект)","12120040551"]
+]);
+definePartData(["mercedes_c","mercedes_e","mercedes_glc"],[
+ ["Фильтр масляный","A2701800109 (M274/M264)"],["Фильтр воздушный","A2740940004"],
+ ["Фильтр салона","A2058350147"],["Свечи зажигания (комплект)","A0041597903"]
+]);
+definePartData(["vw_tiguan"],[
+ ["Фильтр масляный","04E115561H (1.4 TSI) / 06L115562 (2.0 TSI)"],
+ ["Фильтр воздушный","5Q0129620B (Tiguan II)"],["Фильтр салона","5Q0819653"],
+ ["Свечи зажигания (комплект)","04E905612C"]
+]);
+definePartData(["vw_touareg"],[
+ ["Фильтр масляный","04E115561H (1.4 TSI) / 06L115562 (2.0 TSI) / 06M198405F (3.0 TSI)"],
+ ["Фильтр воздушный","4M0133843C (Touareg III)"],["Фильтр салона","4M0819439B"],
+ ["Свечи зажигания (комплект)","04E905612C"]
+]);
 var PARTS=[];
 Object.keys(PART_DATA).forEach(function(model){
  PART_DATA[model].split(";").forEach(function(row){
   var fields=row.split("|");
-  PARTS.push({models:[model],name:fields[0],article:fields[1],note:"Перед покупкой сверьте совместимость по VIN, двигателю и комплектации."});
+  PARTS.push({models:[model],name:fields[0],article:fields[1],note:"Подбор и применимость артикула зависят от года выпуска, двигателя и комплектации; сверьте по VIN."});
  });
 });
-PARTS.push(
- {models:["granta"],name:"Воздушный фильтр Lada Granta",article:"2190-1109080",note:"Сверить исполнение по году выпуска и двигателю."},
- {models:["i30"],name:"Масляный фильтр для части двигателей Hyundai/Kia",article:"26300-35504",note:"Уточнить актуальную замену артикула по VIN и двигателю."},
- {models:["vesta"],name:"Масляный фильтр, семейство ВАЗ-2108",article:"2108-1012005-08",note:"Проверить совместимость по двигателю и резьбе."}
-);
 var VERIFIED_PHOTO_URLS={
- solaris:"https://ru.wikipedia.org/wiki/Special:FilePath/2021_Hyundai_Accent_1.4_Value_(Chile)_front_view.jpg?width=400",
- haval_jolion:"https://commons.wikimedia.org/wiki/Special:FilePath/Parked_Haval_Jolion_rear.jpg?width=400",
- haval_h5:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_H5_II_001.jpg?width=400",
- haval_dargo:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_Dargo_2022.jpg?width=400",
- gac_gs8:"https://commons.wikimedia.org/wiki/Special:FilePath/Trumpchi_GS8.jpg?width=400",
- chery_tiggo8:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_8_001.jpg?width=400"
+ solaris:"https://ru.wikipedia.org/wiki/Special:FilePath/2021_Hyundai_Accent_1.4_Value_(Chile)_front_view.jpg?width=600",
+ haval_jolion:"https://commons.wikimedia.org/wiki/Special:FilePath/Parked_Haval_Jolion_rear.jpg?width=600",
+ haval_h5:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_H5_II_001.jpg?width=600",
+ haval_dargo:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_Dargo_2022.jpg?width=600",
+ gac_gs8:"https://commons.wikimedia.org/wiki/Special:FilePath/Trumpchi_GS8.jpg?width=600",
+ chery_tiggo8:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_8_001.jpg?width=600"
 };
 Object.keys(M).forEach(function(key){M[key].photoUrl=VERIFIED_PHOTO_URLS[key]||"";});
 var PHOTO_LOOKUPS={};
@@ -533,7 +651,7 @@ function loadModelPhoto(key){
    var pages=data&&data.query&&data.query.pages?Object.keys(data.query.pages):[];
    var page=pages.length?data.query.pages[pages[0]]:null;
    if(!page||!page.imageinfo||!page.imageinfo.length)return;
-   model.photoUrl="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(fileName)+"?width=400";
+   model.photoUrl="https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(fileName)+"?width=600";
    if(S.cars[S.active]&&S.cars[S.active].model===key)render();
   });
  }).catch(function(){
