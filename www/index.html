@@ -811,13 +811,27 @@ definePartData(["corolla"],[
  ["Колодки тормозные передние","04465-02220"]
 ]);
 definePartData(["hyundai_tucson"],[
- ["Фильтр масляный","Подбирать по VIN и типу двигателя"],["Фильтр воздушный","Подбирать по поколению"],["Фильтр салона","Подбирать по кузову"],["Свечи зажигания","Подбирать по коду двигателя"],["Колодки тормозные передние","Подбирать по системе тормозов"]
+ ["Фильтр масляный","26300-35505 (2.0 G4NA/G4FJ; для NX4 1.6T — 26350-2M000)"],
+ ["Фильтр воздушный","28113-D3300 (TL; для NX4 — 28113-N9000)"],
+ ["Фильтр салона","97133-D3000 (TL; для NX4 — 97133-N9100)"],
+ ["Свечи зажигания","18846-10060 (2.0 G4NA) / Denso IXUH22FTT"],
+ ["Колодки тормозные передние","58101-D7A50 (TL; уточнить по VIN)"]
 ]);
 definePartData(["toyota_camry"],[
- ["Фильтр масляный","90915-YZZE1 или по VIN"],["Фильтр воздушный","17801-0H060 или по VIN"],["Фильтр салона","87139-0N010 или по VIN"],["Свечи зажигания","Подбирать по коду двигателя"],["Колодки тормозные передние","Подбирать по кузову XV"]
+ ["Фильтр масляный","04152-YZZA1 (XV50 2.5; для XV70 A25A — 90915-YZZN1)"],
+ ["Фильтр воздушный","17801-0H060 (XV50; для XV70 — 17801-F0050)"],
+ ["Фильтр салона","87139-0N010 (XV50; для XV70 — 87139-F4020)"],
+ ["Свечи зажигания","90919-01259 (XV50 2.5; для XV70 2.5 — 90919-01275)"]
 ]);
-definePartData(["toyota_land_cruiser","toyota_land_cruiser_prado"],[
- ["Фильтр масляный","Подбирать по коду двигателя"],["Фильтр воздушный","Подбирать по поколению"],["Фильтр салона","Подбирать по кузову"],["Свечи зажигания или накала","Подбирать по типу ДВС"],["Масло раздатки и редукторов","По объёму и допуску производителя"]
+definePartData(["toyota_land_cruiser"],[
+ ["Фильтр масляный","04152-YZZA4 (LC200 4.5D 1VD-FTV / 4.6 1UR-FE)"],
+ ["Фильтр воздушный","17801-38030 (4.6 V8; для 4.5D — 17801-51020)"],
+ ["Фильтр салона","87139-0N010"]
+]);
+definePartData(["toyota_land_cruiser_prado"],[
+ ["Фильтр масляный","90915-YZZD4 (2.7 / 2.8D; для 4.0 1GR-FE — 04152-YZZA1)"],
+ ["Фильтр воздушный","17801-31090 (4.0; для 2.8D — 17801-11130)"],
+ ["Фильтр салона","87139-0N010"]
 ]);
 definePartData(["qashqai"],[
  ["Фильтр масляный","15208-65F0A"],["Фильтр воздушный","16546-JD20B"],
@@ -903,14 +917,69 @@ Object.keys(PART_DATA).forEach(function(model){
  });
 });
 var VERIFIED_PHOTO_URLS={
+ i30:"https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_i30_FD_01.jpg?width=600",
+ granta:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_Granta_0752.JPG?width=600",
+ vesta:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_Vesta.jpg?width=600",
  solaris:"https://ru.wikipedia.org/wiki/Special:FilePath/2021_Hyundai_Accent_1.4_Value_(Chile)_front_view.jpg?width=600",
+ rio:"https://commons.wikimedia.org/wiki/Special:FilePath/Kia_Rio_1.2_CVVT_EcoDynamics_Spirit_(UB)_%E2%80%93_Frontansicht,_14._April_2013,_D%C3%BCsseldorf.jpg?width=600",
+ largus:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_Largus.jpg?width=600",
+ logan:"https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Logan.JPG?width=600",
+ polo:"https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen_Polo_Sedan.JPG?width=600",
+ niva:"https://commons.wikimedia.org/wiki/Special:FilePath/LADA_NIVA_4x4_7830.jpg?width=600",
+ sandero:"https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Sandero.jpg?width=600",
+ lacetti:"https://commons.wikimedia.org/wiki/Special:FilePath/Chevrolet_Lacetti.jpg?width=600",
+ lanos:"https://commons.wikimedia.org/wiki/Special:FilePath/Daewoo_Lanos.....jpg?width=600",
+ octavia:"https://commons.wikimedia.org/wiki/Special:FilePath/Skoda_octavia_1Z_Facelift_estate.jpg?width=600",
+ corolla:"https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Corolla_2008_(E150).JPG?width=600",
+ qashqai:"https://commons.wikimedia.org/wiki/Special:FilePath/2008-2010_Nissan_Qashqai%2B2_front.jpg?width=600",
+ ceed:"https://commons.wikimedia.org/wiki/Special:FilePath/Kia_ceed.jpg?width=600",
+ xray:"https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D0%B0%D0%B4%D0%B0_X-ray.jpg?width=600",
+ kalina:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_Kalina.JPG?width=600",
+ priora:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_priora.jpg?width=600",
+ almera:"https://commons.wikimedia.org/wiki/Special:FilePath/Nissan_Almera_(Russia).JPG?width=600",
+ duster:"https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Duster.JPG?width=600",
  sportage:"https://ru.wikipedia.org/wiki/Special:FilePath/Kia_Sportage_(NQ5)_IMG_6277.jpg?width=600",
  nexia:"https://ru.wikipedia.org/wiki/Special:FilePath/Daewoo_Nexia_2013.JPG?width=600",
+ kaptur:"https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Kaptur_9900.jpg?width=600",
+ megane:"https://commons.wikimedia.org/wiki/Special:FilePath/Renault_Megane.jpg?width=600",
+ citroen_c4:"https://commons.wikimedia.org/wiki/Special:FilePath/Citroen-C4.jpg?width=600",
+ hyundai_tucson:"https://commons.wikimedia.org/wiki/Special:FilePath/Hyundai_Tucson_.jpg?width=600",
+ toyota_camry:"https://commons.wikimedia.org/wiki/Special:FilePath/TOYOTA_CAMRY_(XV70)_China_(50).jpg?width=600",
+ toyota_land_cruiser:"https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_Land_Cruiser_300.jpg?width=600",
+ toyota_land_cruiser_prado:"https://commons.wikimedia.org/wiki/Special:FilePath/Toyota_LAND_CRUISER_PRADO_4door_LX_(KD-KZJ78G).jpg?width=600",
  haval_jolion:"https://commons.wikimedia.org/wiki/Special:FilePath/Parked_Haval_Jolion_rear.jpg?width=600",
+ haval_f7:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_F7_02_China_2019-03-17.jpg?width=600",
  haval_h5:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_H5_II_001.jpg?width=600",
  haval_dargo:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_Dargo_2022.jpg?width=600",
  gac_gs8:"https://commons.wikimedia.org/wiki/Special:FilePath/Trumpchi_GS8.jpg?width=600",
- chery_tiggo8:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_8_001.jpg?width=600"
+ gac_gs3:"https://commons.wikimedia.org/wiki/Special:FilePath/2017_GAC_Trumpchi_GS3_(rear).jpg?width=600",
+ gac_gs5:"https://commons.wikimedia.org/wiki/Special:FilePath/GAC_TRUMPCHI_GS5.jpg?width=600",
+ omoda_c5:"https://commons.wikimedia.org/wiki/Special:FilePath/2022_Chery_Omoda_5.jpg?width=600",
+ geely_coolray:"https://commons.wikimedia.org/wiki/Special:FilePath/2018_Geely_Binyue.jpg?width=600",
+ geely_atlas:"https://commons.wikimedia.org/wiki/Special:FilePath/Moscow,_Vishnyakovsky_Lane,_Geely_Atlas_May_2025_02.jpg?width=600",
+ geely_monjaro:"https://commons.wikimedia.org/wiki/Special:FilePath/Geely_Monjaro.jpg?width=600",
+ chery_tiggo4:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_4_IMG002.jpg?width=600",
+ chery_tiggo7:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_7.jpg?width=600",
+ chery_tiggo8:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_8_001.jpg?width=600",
+ exeed_tx:"https://commons.wikimedia.org/wiki/Special:FilePath/Exeed_TXL_facelift_002.jpg?width=600",
+ jaecoo_j7:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tansuo_06_(%E6%8E%A2%E7%B4%A206_-_Explore_06)_01_China_2025-03-31.jpg?width=600",
+ tank300:"https://commons.wikimedia.org/wiki/Special:FilePath/2020_TANK_300.jpg?width=600",
+ jetour_dashing:"https://commons.wikimedia.org/wiki/Special:FilePath/Jetour_Dasheng_001.jpg?width=600",
+ changan_cs35:"https://commons.wikimedia.org/wiki/Special:FilePath/Changan_CS35_Plus_2021_facelift_001.jpg?width=600",
+ bmw_3:"https://commons.wikimedia.org/wiki/Special:FilePath/BMW_3_Series_(G20).jpg?width=600",
+ bmw_5:"https://commons.wikimedia.org/wiki/Special:FilePath/BMW-G30.JPG?width=600",
+ bmw_x5:"https://commons.wikimedia.org/wiki/Special:FilePath/BMW_X5_F15.jpg?width=600",
+ mercedes_c:"https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_200_4MATIC_AVANTGARDE_(W205)_front.jpg?width=600",
+ mercedes_e:"https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_E_Class_W213_(original_and_facelift).jpg?width=600",
+ mercedes_glc:"https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_GLC_(X253).jpg?width=600",
+ vw_tiguan:"https://commons.wikimedia.org/wiki/Special:FilePath/2025_Volkswagen_Tiguan.jpg?width=600",
+ vw_touareg:"https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen_Touareg.jpg?width=600",
+ vaz2101:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_2101.jpg?width=600",
+ vaz2106:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_2106.JPG?width=600",
+ vaz2107:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_VAZ_2107.jpg?width=600",
+ vaz2108:"https://commons.wikimedia.org/wiki/Special:FilePath/%C5%81ada_Samara_2108.jpg?width=600",
+ vaz2109:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_2109_IMG_5460.jpg?width=600",
+ vaz2110:"https://commons.wikimedia.org/wiki/Special:FilePath/Lada_110-VAZ-2110_(4713570255).jpg?width=600"
 };
 Object.keys(M).forEach(function(key){M[key].photoUrl=VERIFIED_PHOTO_URLS[key]||"";});
 var PHOTO_LOOKUPS={},BRAND_LOGO_LOOKUPS={};
