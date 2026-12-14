@@ -289,6 +289,11 @@ var M={
  ceed:{n:"Kia Ceed",yr:"2007–2018",y0:2014,oilKm:10000,air:30000,plug:60000,cool:120000,coolMo:96,e:{"1.6":HY16},
   pr:["Рулевое управление и передние стойки стабилизатора","Подтёки масла из-под клапанной крышки","Проверяйте двигатель на расход масла и шум цепи","Коррозия сколов и кромок кузова"],
   pt:["Колодки и диски","Стойки стабилизатора","Свечи зажигания","Фильтры и масло"]},
+ sportage:{n:"Kia Sportage",yr:"2010–н.в.",y0:2018,oilKm:10000,air:30000,plug:60000,cool:120000,coolMo:96,
+  e:{"2.0":E("2.0 бензин (G4NA), 150 л.с.","≈ 4,0 л, уточните по щупу","5W-30","Цепь","смешанный ≈ 8–9, город 11–13"),
+     "2.0 дизель":E("2.0 дизель (D4HA), 185 л.с.","≈ 7,0 л","5W-30 ACEA C3","Цепь","смешанный ≈ 6–7, город 8–10")},
+  pr:["Проверяйте двигатель на расход масла и состояние катализатора","Стук рулевой рейки и элементов передней подвески","Полный привод: состояние муфты и масла редукторов","Коррозия сколов и кромок кузова"],
+  pt:["Масло и фильтры","Колодки и диски","Стойки стабилизатора","Масло муфты полного привода"]},
  xray:{n:"Lada XRAY",yr:"2015–2022",y0:2018,oilKm:15000,air:30000,plug:30000,cool:75000,coolMo:60,
   e:{"1.6":E("1.6 16 клапанов (ВАЗ-21129), 106 л.с.","≈ 3,5 л, уточните по щупу","5W-30","Ремень","смешанный ≈ 6,5–7, город 9–10",60000),
      "1.8":E("1.8 16 клапанов (ВАЗ-21179), 122 л.с.","≈ 4,5 л, уточните по щупу","5W-30","Ремень","смешанный ≈ 7–8, город 10–11",60000)},
@@ -306,6 +311,26 @@ M.duster={n:"Renault Duster",yr:"2010–2021",y0:2013,oilKm:15000,air:30000,plug
  e:{"1.6":E("1.6 16 клапанов (K4M), 102–114 л.с.","≈ 4,8 л, уточните по щупу","5W-40","Ремень","смешанный ≈ 8–9, город 10–12",60000),
     "2.0":E("2.0 16 клапанов (F4R), 135–143 л.с.","≈ 5,4 л, уточните по щупу","5W-40","Ремень","смешанный ≈ 8–9, город 11–13",60000)},
  pr:["Подвеска: стойки, опоры, ступичные подшипники","Подтёки масла и антифриза на больших пробегах","Шум ремня и роликов ГРМ","Датчики и нестабильный холостой ход"],pt:["Ремень ГРМ с роликами и помпой","Ступичные подшипники","Колодки и диски","Свечи"]};
+M.kaptur={n:"Renault Kaptur",yr:"2016–2022",y0:2019,oilKm:10000,air:30000,plug:30000,cool:60000,coolMo:60,
+ e:{"1.6":E("1.6 (H4M), 114 л.с.","≈ 4,3 л","5W-30","Цепь","смешанный ≈ 7–8, город 9–11"),
+    "2.0":E("2.0 (F4R), 143 л.с.","≈ 5,4 л","5W-40","Ремень","смешанный ≈ 8–9, город 11–13",60000)},
+ pr:["Проверяйте вариатор или АКПП и историю замены жидкости","Состояние муфты полного привода на версиях 4WD","Стук передней подвески и рулевой рейки","Коррозия сколов и состояние уплотнителей"],
+ pt:["Масло и фильтры","Колодки и диски","Стойки стабилизатора","Жидкость вариатора или АКПП по регламенту"]};
+M.megane={n:"Renault Megane",yr:"2004–2016",y0:2012,oilKm:10000,air:30000,plug:30000,cool:90000,coolMo:60,
+ e:{"1.6":E("1.6 16 клапанов (K4M), 106–110 л.с.","≈ 4,8 л","5W-40","Ремень","смешанный ≈ 7–8, город 10–12",60000),
+    "2.0":E("2.0 16 клапанов (F4R), 135–140 л.с.","≈ 5,4 л","5W-40","Ремень","смешанный ≈ 8–9, город 11–13",60000)},
+ pr:["Проверяйте ремень ГРМ и помпу по документам","Электрика, карты-ключи и стеклоподъёмники","Состояние передней подвески и опор","Коррозия подрамника и тормозных трубок"],
+ pt:["Комплект ремня ГРМ с помпой","Колодки и диски","Стойки стабилизатора","Фильтры и свечи"]};
+M.citroen_c4={n:"Citroën C4",yr:"2004–2020",y0:2014,oilKm:10000,air:30000,plug:30000,cool:90000,coolMo:60,
+ e:{"1.6":E("1.6 бензин (TU5/EP6), 110–120 л.с.","≈ 4,25 л","5W-30 или 5W-40 по допуску","Цепь / ремень — зависит от двигателя","смешанный ≈ 7–8, город 10–12",60000),
+    "1.6 HDi":E("1.6 HDi дизель","≈ 3,75 л","5W-30 ACEA C2","Ремень","смешанный ≈ 4,5–5,5",60000)},
+ pr:["Уточняйте тип двигателя и регламент по VIN: агрегаты существенно различаются","Проверяйте цепь EP6, расход масла и герметичность системы охлаждения","Состояние подвески и электрики","На дизеле проверяйте EGR и сажевый фильтр"],
+ pt:["Масло и фильтры с допусками PSA","Комплект ремня ГРМ по двигателю","Колодки и диски","Свечи и катушки"]};
+M.nexia={n:"Daewoo Nexia",yr:"1995–2016",y0:2010,oilKm:10000,air:30000,plug:30000,cool:60000,coolMo:60,
+ e:{"1.5 8V":E("1.5 8 клапанов (A15SMS), 80 л.с.","≈ 3,75 л","10W-40 или 5W-40","Ремень","смешанный ≈ 7–8, город 9–11",60000),
+    "1.6 16V":E("1.6 16 клапанов (F16D3), 109 л.с.","≈ 3,75 л","5W-30 или 5W-40","Ремень","смешанный ≈ 7–8, город 10–12",60000)},
+ pr:["Коррозия арок, порогов и днища","Проверяйте помпу и историю замены ремня ГРМ","Течь радиатора и патрубков системы охлаждения","Состояние рулевых тяг и передней подвески"],
+ pt:["Ремень ГРМ с роликами","Помпа системы охлаждения","Передние тормозные колодки","Свечи и фильтры"]};
 
 /* Китайские и европейские модели, популярные на российском рынке */
 M.haval_jolion={n:"Haval Jolion",yr:"2021–н.в.",y0:2023,oilKm:10000,air:30000,plug:60000,cool:90000,coolMo:60,
@@ -474,6 +499,15 @@ M.ceed.generations=[
  G("ed","1 поколение ED","2007–2012",2007,2012,{"1.6":HY16},["Стук муфты ЭУР","Коррозия рамки крышки багажника и кромок дверей","Закисание задних суппортов","Перескок цепи ГРМ при изношенном натяжителе на дорестайлинге"],["Муфта ЭУР","Стойки стабилизатора","Задние развальные болты","Комплект цепи ГРМ"]),
  G("jd","2 поколение JD","2012–2018",2012,2018,{"1.6":E("1.6 бензин (G4FG), 130 л.с.","≈ 3,6 л","5W-30","Цепь","≈ 6,5–7 л/100 км")},["Разрушение катализатора с риском задиров G4FG","Запотевание фар и выход из строя ресничек ДХО","Быстрый износ передних тормозных дисков","Скрип втулок педали тормоза"],["Тормозные диски и колодки","Стойки стабилизатора","Катализатор","Блок розжига ДХО"])
 ];
+M.sportage.generations=[
+ G("sl","3 поколение SL","2010–2015",2010,2015,{"2.0":E("2.0 бензин (G4KD), 150 л.с.","≈ 4,0 л","5W-30","Цепь","≈ 8–9 л/100 км"),"2.0 дизель":E("2.0 CRDi (D4HA), 184 л.с.","≈ 7,0 л","5W-30 ACEA C3","Цепь","≈ 6–7 л/100 км")},["Проверяйте катализатор и расход масла на бензиновом G4KD","Муфта полного привода и шлицевое соединение","Стук рулевой рейки и подвески"],["Масло и фильтры","Колодки и диски","Масло муфты полного привода","Стойки стабилизатора"]),
+ G("ql","4 поколение QL","2016–2021",2016,2021,{"2.0":E("2.0 бензин (G4NA), 150 л.с.","≈ 4,0 л","5W-30","Цепь","≈ 8–9 л/100 км"),"2.0 дизель":E("2.0 CRDi (D4HA), 185 л.с.","≈ 7,0 л","5W-30 ACEA C3","Цепь","≈ 6–7 л/100 км")},["Проверяйте двигатель G4NA на посторонний шум и расход масла","Муфта полного привода требует периодического обслуживания","Состояние рулевой рейки и передних стоек"],["Масло и фильтры","Колодки и диски","Масло муфты и редукторов","Свечи зажигания"]),
+ G("nq5","5 поколение NQ5","2022–н.в.",2022,2030,{"2.0":E("2.0 бензин (G4NL), 150 л.с.","≈ 4,0 л","5W-30","Цепь","≈ 8–9 л/100 км"),"2.0 дизель":E("2.0 CRDi (D4HA), 186 л.с.","≈ 7,0 л","5W-30 ACEA C3","Цепь","≈ 6–7 л/100 км")},["Соблюдайте сокращённый интервал замены масла при городской эксплуатации","Проверяйте обновления электронных систем и ассистентов","Для AWD следите за муфтой и шинами"],["Масло и фильтры по двигателю","Колодки и диски","Жидкость муфты полного привода","Свечи или свечи накаливания"])
+];
+M.kaptur.generations=[
+ G("pre","1 поколение, дорестайлинг","2016–2020",2016,2020,{"1.6":E("1.6 (H4M), 114 л.с.","≈ 4,3 л","5W-30","Цепь","≈ 7–8 л/100 км"),"2.0":E("2.0 (F4R), 143 л.с.","≈ 5,4 л","5W-40","Ремень","≈ 8–9 л/100 км",60000)},["Проверяйте вариатор или АКПП и историю замены жидкости","Состояние муфты полного привода на версиях 4WD","Стук передней подвески и рулевой рейки"],["Фильтры и масло","Колодки и диски","Стойки стабилизатора","Жидкость трансмиссии"]),
+ G("fl","1 поколение, рестайлинг","2020–2022",2020,2022,{"1.6":E("1.6 (H4M), 114 л.с.","≈ 4,3 л","5W-30","Цепь","≈ 7–8 л/100 км"),"1.3 Turbo":E("1.3 Turbo (H5Ht), 150 л.с.","≈ 5,5 л","5W-30","Цепь","≈ 7–8 л/100 км")},["Проверяйте вариатор и турбодвигатель по сервисной истории","Состояние муфты полного привода и подвески","Используйте масло с допуском конкретного двигателя"],["Фильтры и масло","Колодки и диски","Свечи зажигания","Жидкость трансмиссии"])
+];
 var RN1={
  "1.4 K7J":E("1.4 8V (K7J), 75 л.с.","≈ 3,3 л","5W-40","Ремень","≈ 7–8 л/100 км",60000),
  "1.6 K7M":E("1.6 8V (K7M), 82–84 л.с.","≈ 3,3 л","5W-40","Ремень","≈ 7–8 л/100 км",60000),
@@ -583,6 +617,7 @@ var INFO={
  i30:{country:"Южная Корея",price:[400000,1100000]},
  granta:{country:"Россия",price:[250000,1300000]},vesta:{country:"Россия",price:[500000,1900000]},
  solaris:{country:"Россия",price:[350000,1300000]},rio:{country:"Россия",price:[350000,1250000]},
+ sportage:{country:"Россия",price:[500000,5000000]},
  largus:{country:"Россия",price:[300000,1400000]},logan:{country:"Россия",price:[180000,1000000]},
  polo:{country:"Россия",price:[300000,1100000]},niva:{country:"Россия",price:[100000,1200000]},
  sandero:{country:"Россия",price:[200000,1000000]},lacetti:{country:"Россия",price:[180000,750000]},
@@ -591,6 +626,8 @@ var INFO={
  ceed:{country:"Словакия",price:[350000,1250000]},xray:{country:"Россия",price:[450000,1300000]},
  kalina:{country:"Россия",price:[100000,650000]},priora:{country:"Россия",price:[120000,750000]},
  almera:{country:"Россия",price:[250000,850000]},duster:{country:"Россия",price:[350000,1500000]},
+ kaptur:{country:"Россия",price:[600000,2200000]},megane:{country:"Франция",price:[250000,1100000]},
+ citroen_c4:{country:"Франция",price:[250000,1200000]},nexia:{country:"Узбекистан",price:[100000,650000]},
  vaz2101:{country:"Россия",price:[100000,900000]},vaz2106:{country:"Россия",price:[80000,800000]},
  vaz2107:{country:"Россия",price:[80000,700000]},vaz2108:{country:"Россия",price:[70000,500000]},
  vaz2109:{country:"Россия",price:[70000,500000]},vaz2110:{country:"Россия",price:[80000,600000]},
@@ -792,6 +829,7 @@ Object.keys(PART_DATA).forEach(function(model){
 });
 var VERIFIED_PHOTO_URLS={
  solaris:"https://ru.wikipedia.org/wiki/Special:FilePath/2021_Hyundai_Accent_1.4_Value_(Chile)_front_view.jpg?width=600",
+ sportage:"https://ru.wikipedia.org/wiki/Special:FilePath/Kia_Sportage_(NQ5)_IMG_6277.jpg?width=600",
  haval_jolion:"https://commons.wikimedia.org/wiki/Special:FilePath/Parked_Haval_Jolion_rear.jpg?width=600",
  haval_h5:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_H5_II_001.jpg?width=600",
  haval_dargo:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_Dargo_2022.jpg?width=600",
@@ -813,6 +851,7 @@ Object.keys(M).forEach(function(key){
 });
 var PHOTO_WIKI_TITLES={
  logan:"Dacia Logan",polo:"Volkswagen Polo",niva:"Lada Niva",sandero:"Dacia Sandero",
+ kaptur:"Renault Kaptur",megane:"Renault Mégane",citroen_c4:"Citroën C4",nexia:"Daewoo Nexia",
  octavia:"Škoda Octavia",duster:"Dacia Duster",vw_tiguan:"Volkswagen Tiguan",
  vw_touareg:"Volkswagen Touareg",vaz2101:"VAZ-2101",vaz2106:"VAZ-2106",
  vaz2107:"VAZ-2107",vaz2108:"VAZ-2108",vaz2109:"VAZ-2109",vaz2110:"VAZ-2110"
@@ -1019,7 +1058,7 @@ TP.vw_touareg={
 function tips(c){var m=modelForCar(c),e=m.e[c.engine],storedTips=TP[c.model]||[],L=Array.isArray(storedTips)?storedTips.slice():(storedTips[c.generation]||[]).slice();
  L.push(e.b?"Ремень ГРМ меняйте комплектом: ремень, ролики и помпа. На некоторых моторах обрыв гнёт клапаны.":"Цепь ГРМ любит свежее масло: не растягивайте интервал замены.");
  L.push("Раз в месяц проверяйте уровень масла и антифриза: на пробеге мотор может понемногу расходовать масло.","Перед долгой поездкой проверьте тормоза, шины и давление.");return L;}
-var KEY="garageTO.v1",THEME_KEY="garageTO.theme",LANGUAGE_KEY="garageTO.language",S,ui={edit:null,reset:false,adding:false,addStep:1,customizing:false,settings:false,language:"ru",del:false,nw:null,search:"",country:"",brand:""};
+var KEY="garageTO.v1",THEME_KEY="garageTO.theme",LANGUAGE_KEY="garageTO.language",S,ui={edit:null,reset:false,adding:false,addStep:1,customizing:false,settings:false,language:"ru",del:false,nw:null,search:"",country:"",brand:"",vin:"",vinResult:"",vinSearching:false};
 function today(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
 function p2(n){return (n<10?"0":"")+n;}
 function generationByYear(model,year){
@@ -1043,7 +1082,57 @@ function modelForCar(c){
  return {n:base.n,yr:variant.years,generationName:variant.n,e:variant.e,pr:variant.pr,pt:variant.pt,oilKm:base.oilKm,air:base.air,plug:base.plug,cool:base.cool,coolMo:base.coolMo,photoUrl:base.photoUrl,custom:base.custom};
 }
 function modelForSelection(selection){return modelForCar(selection);}
-function blank(m,e,y,generation){var result={model:m,engine:e,year:y,odo:null,kmm:1000,severe:false,done:{},log:[],expenses:0,photos:[]};if(generation)result.generation=generation;return result;}
+function blank(m,e,y,generation){var result={model:m,engine:e,year:y,vin:"",odo:null,kmm:1000,severe:false,done:{},log:[],expenses:0,photos:[]};if(generation)result.generation=generation;return result;}
+function normalizeVin(value){return String(value||"").toUpperCase().replace(/[\s-]/g,"");}
+function validVin(value){return /^[A-HJ-NPR-Z0-9]{17}$/.test(normalizeVin(value));}
+function normalizeVinText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+function findCatalogModel(make,model){
+ var makeText=normalizeVinText(make),modelText=normalizeVinText(model);
+ if(!makeText||!modelText)return null;
+ var candidates=Object.keys(M).filter(function(key){
+  return !M[key].custom&&normalizeVinText(brandForModel(key))&&
+   (makeText.indexOf(normalizeVinText(brandForModel(key)))!==-1||normalizeVinText(brandForModel(key)).indexOf(makeText)!==-1);
+ });
+ var aliases={sportage:["sportage"],kaptur:["kaptur","captur"],megane:["megane"],citroen_c4:["c4","c4lounge"],nexia:["nexia","r3"],duster:["duster"],logan:["logan"],sandero:["sandero"],rio:["rio"],ceed:["ceed"],solaris:["solaris","accent"]};
+ var makeAliases={nexia:["daewoo","ravon"],logan:["dacia"],sandero:["dacia"]};
+ for(var i=0;i<candidates.length;i++){
+  var key=candidates[i],name=normalizeVinText(M[key].n.replace(/^[^ ]+\s+/,""));
+  var matchNames=(aliases[key]||[name]).map(normalizeVinText);
+  if(matchNames.some(function(alias){return alias.length>=2&&(modelText===alias||modelText.indexOf(alias)!==-1||alias.indexOf(modelText)!==-1);}))return key;
+ }
+ var aliasedKeys=Object.keys(makeAliases).filter(function(key){return makeAliases[key].some(function(alias){return makeText.indexOf(alias)!==-1;});});
+ for(var j=0;j<aliasedKeys.length;j++){
+  var aliasKey=aliasedKeys[j],modelAliases=(aliases[aliasKey]||[]).map(normalizeVinText);
+  if(modelAliases.some(function(alias){return modelText===alias||modelText.indexOf(alias)!==-1||alias.indexOf(modelText)!==-1;}))return aliasKey;
+ }
+ return null;
+}
+function lookupVin(){
+ var vin=normalizeVin(ui.vin);
+ if(!validVin(vin)){ui.vinResult="Введите корректный 17-значный VIN (латинские буквы и цифры, без I, O и Q).";render();return;}
+ if(typeof window.fetch!=="function"){ui.vinResult="Для поиска по VIN требуется подключение к интернету.";render();return;}
+ ui.vin=vin;ui.vinSearching=true;ui.vinResult="Идёт поиск по VIN…";render();
+ window.fetch("https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValuesExtended/"+encodeURIComponent(vin)+"?format=json")
+  .then(function(response){if(!response.ok)throw new Error("VIN decoder request failed");return response.json();})
+  .then(function(data){
+   var row=data&&data.Results&&data.Results[0],make=row&&row.Make,model=row&&row.Model,year=parseInt(row&&row.ModelYear,10);
+   if(!row||(!make&&!model)){ui.vinResult="По этому VIN не удалось определить марку и модель. Выберите автомобиль в каталоге вручную.";return;}
+   var key=findCatalogModel(make,model);
+   if(key){
+    if(!year||year<1980||year>2030)year=M[key].y0;
+    var generation=generationByYear(key,year);
+    ui.nw={model:key,year:year,generation:generation,engine:firstEng(key,generation),vin:vin};
+    ui.brand=brandForModel(key);ui.country="";ui.search="";ui.addStep=3;
+    ui.vinResult="Найдено: "+make+" "+model+" · "+year+". Проверьте поколение и двигатель.";
+   }else{
+    var makeBrand=brands().filter(function(brand){var a=normalizeVinText(brand),b=normalizeVinText(make);return b&&a&&(b.indexOf(a)!==-1||a.indexOf(b)!==-1);})[0];
+    if(makeBrand){ui.brand=makeBrand;ui.country="";ui.search=model||"";ui.addStep=2;}
+    ui.vinResult="Декодер определил: "+[make,model,year||""].filter(Boolean).join(" ")+"; точной модели в каталоге нет. Выберите похожую модель или добавьте автомобиль вручную.";
+   }
+  })
+  .catch(function(){ui.vinResult="Не удалось выполнить поиск. Проверьте подключение к интернету или выберите автомобиль в каталоге вручную.";})
+  .then(function(){ui.vinSearching=false;render();});
+}
 function firstEng(m,generation){var selected=generationFor(m,generation);return Object.keys(selected?selected.e:M[m].e)[0];}
 function engineForCar(model,generation,previous){
  var variant=generationFor(model,generation);
@@ -1219,6 +1308,7 @@ function customForm(){
   '<div class="row"><label>Страна производства<input id="custom-country" maxlength="40" placeholder="Необязательно"></label>'+
   '<label>Оценка цены от, ₽<input id="custom-price-min" type="number" min="0" step="1000" placeholder="Необязательно"></label>'+
   '<label>до, ₽<input id="custom-price-max" type="number" min="0" step="1000" placeholder="Необязательно"></label></div>'+
+  '<div class="row"><label>VIN автомобиля (необязательно)<input id="custom-vin" type="text" inputmode="latin" autocapitalize="characters" maxlength="24" value="'+escapeHtml(ui.vin)+'" placeholder="17 символов"></label></div>'+
   '<p id="custom-error" class="meta" role="alert"></p>'+
   '<div class="row"><button class="btn" data-a="customSave">Добавить в гараж</button><button class="btn ghost" data-a="catalogMode">Назад к списку</button></div></section>';
 }
@@ -1229,22 +1319,27 @@ function addForm(){
   var countriesHtml=opts(cs,ui.country);
   var bs=availableBrands().map(function(b){return [b,b];});bs.unshift(["","Выберите марку"]);
   var header='<section class="hero"><h2>Добавить машину</h2><p class="selector-steps">'+(ui.addStep===1?"1 · Марка　 2 · Модель　 3 · Поколение и двигатель":ui.addStep===2?"✓ Марка　 2 · Модель　 3 · Поколение и двигатель":"✓ Марка　 ✓ Модель　 3 · Поколение и двигатель")+'</p>';
+  var vinStatus=ui.vinResult?'<p class="meta" role="status">'+escapeHtml(ui.vinResult)+'</p>':'';
   var footer='<div class="row"><button class="btn ghost" data-a="customMode">Добавить свою машину</button><button class="btn ghost" data-a="cancel">Отмена</button></div></section>';
   if(ui.addStep===1){
-   return header+'<div class="row"><label>Страна производства (необязательно)<select data-f="countryFilter">'+countriesHtml+'</select></label>'+
+   return header+'<div class="row"><label>Поиск автомобиля по VIN<input type="text" inputmode="latin" autocomplete="off" autocapitalize="characters" maxlength="24" data-f="addVin" value="'+escapeHtml(ui.vin)+'" placeholder="Например, XW8ZZZ..."></label><button class="btn" data-a="vinSearch"'+(ui.vinSearching?" disabled":"")+'>Найти по VIN</button></div>'+
+    (ui.vinResult?'<p class="meta" role="status">'+escapeHtml(ui.vinResult)+'</p>':'')+
+    '<p class="meta">Поиск требует интернет и передаёт VIN открытому декодеру NHTSA; распознавание зависит от производителя и может не сработать для некоторых автомобилей российского рынка.</p>'+
+    '<div class="row"><label>Страна производства (необязательно)<select data-f="countryFilter">'+countriesHtml+'</select></label>'+
     '<label>Марка<select data-f="brandFilter">'+opts(bs,ui.brand)+'</select></label></div>'+
     '<p class="meta">Страна указана для типичной сборки модели. Точную страну конкретного автомобиля проверьте по VIN.</p>'+footer;
   }
   if(ui.addStep===2){
-   return header+'<div class="row"><button class="btn ghost" data-a="backBrand">Назад к выбору марки</button></div>'+
+   return header+vinStatus+'<div class="row"><button class="btn ghost" data-a="backBrand">Назад к выбору марки</button></div>'+
     '<label>Поиск модели<input type="search" data-f="modelSearch" value="'+escapeHtml(ui.search)+'" placeholder="Поиск среди моделей марки '+escapeHtml(ui.brand)+'"></label>'+
     (keys.length?'<div class="model-cards">'+keys.map(modelChoiceMarkup).join("")+'</div>':'<p class="meta">По этому запросу модели не найдены.</p>')+footer;
   }
-  return header+'<div class="row"><button class="btn ghost" data-a="backModels">Назад к моделям</button></div>'+
+  return header+vinStatus+'<div class="row"><button class="btn ghost" data-a="backModels">Назад к моделям</button></div>'+
    '<div class="model-preview">'+modelPreviewMarkup(n.model)+'</div>'+
    '<div class="row"><label'+(M[n.model].generations?"":" style=\"display:none\"")+'><span>Поколение / рестайлинг</span><select data-f="generation">'+generationOptions(n.model,n.generation)+'</select></label>'+
    '<label>Двигатель<select data-f="ne">'+opts(Object.keys(m.e).map(function(k){return [k,m.e[k].t];}),n.engine)+'</select></label>'+
    '<label>Год выпуска<input type="number" inputmode="numeric" min="1980" max="2030" data-f="ny" value="'+n.year+'"></label></div>'+
+   '<div class="row"><label>VIN автомобиля (необязательно)<input type="text" inputmode="latin" autocapitalize="characters" maxlength="24" data-f="newVin" value="'+escapeHtml(n.vin!=null?n.vin:ui.vin)+'" placeholder="17 символов"></label></div>'+
    '<div class="row"><button class="btn" data-a="addok">Добавить в гараж</button></div>'+footer;
 }
 function list(arr){return '<div class="card">'+arr.map(function(s){return '<div class="item">'+s+'</div>';}).join("")+'</div>';}
@@ -1329,6 +1424,8 @@ function render(){
      '<label class="chk"><input type="checkbox" data-f="severe"'+(c.severe?" checked":"")+'>Тяжёлые условия: город, пробки, короткие поездки (интервалы короче на треть)</label>';
   h+=(ui.edit==="oil"||r.st==="none")?editForm("oil",c):'<div class="act"><button class="btn" data-a="edit" data-id="oil">Масло заменено</button></div>';
   h+='</section>'+photosSection(c);
+  h+='<h2>VIN</h2><section class="hero"><label>Идентификационный номер автомобиля<input type="text" inputmode="latin" autocapitalize="characters" maxlength="24" data-f="vin" value="'+escapeHtml(c.vin||"")+'" placeholder="17 символов"></label>'+
+   '<p class="meta">VIN хранится на этом устройстве. Поиск через декодер передаёт его NHTSA. Проверьте номер в документах автомобиля.</p><div class="row"><button class="btn" data-a="saveVin">Сохранить VIN</button><button class="btn ghost" data-a="copyVin"'+(validVin(c.vin)?"":" disabled")+'>Скопировать VIN</button></div></section>';
   var carPrice=INFO[c.model].price;
   var priceText=carPrice[0]||carPrice[1]?fmt(carPrice[0])+"–"+fmt(carPrice[1])+" ₽":"Не указана";
   h+='<h2>Общие данные</h2><div class="card">'+[["Модель",escapeHtml(m.n)+", "+escapeHtml(m.yr)],["Поколение / рестайлинг",escapeHtml(m.generationName||"Не указано")],["Двигатель",escapeHtml(e.t)],["Страна производства",escapeHtml(INFO[c.model].country)],["Ориентировочная стоимость",priceText],["Объём масла",escapeHtml(e.oil)],["Масло",escapeHtml(e.w)],["Привод ГРМ",escapeHtml(e.g)],["Расход, л/100 км",escapeHtml(e.c)]].filter(function(s){return s[1]!=="Не указано";}).map(function(s){return '<div class="spec"><span>'+s[0]+'</span><span>'+s[1]+'</span></div>';}).join("")+'</div>';
@@ -1401,6 +1498,26 @@ document.addEventListener("error",function(e){
 },true);
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id,c=car();
+  if(a==="vinSearch"){lookupVin();return;}
+  if(a==="saveVin"){
+    var vinInput=document.querySelector('[data-f="vin"]'),vinValue=normalizeVin(vinInput&&vinInput.value);
+    if(vinValue&&!validVin(vinValue)){window.alert("VIN должен содержать 17 латинских букв и цифр; буквы I, O и Q не используются.");return;}
+    c.vin=vinValue;save();render();return;
+  }
+  if(a==="copyVin"){
+    var vinToCopy=normalizeVin(c&&c.vin);
+    if(!validVin(vinToCopy))return;
+    function copiedVin(){b.textContent="VIN скопирован";b.disabled=true;window.setTimeout(function(){b.textContent="Скопировать VIN";b.disabled=false;},1800);}
+    function fallbackVin(){
+      var textarea=document.createElement("textarea");textarea.value=vinToCopy;textarea.setAttribute("readonly","");
+      textarea.style.position="fixed";textarea.style.opacity="0";document.body.appendChild(textarea);textarea.select();
+      try{if(document.execCommand("copy"))copiedVin();else window.prompt("VIN:",vinToCopy);}catch(err){window.prompt("VIN:",vinToCopy);}
+      textarea.remove();
+    }
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(vinToCopy).then(copiedVin).catch(fallbackVin);
+    else fallbackVin();
+    return;
+  }
   if(a==="chooseModel"){
     var selectedModel=b.dataset.model,selectedYear=M[selectedModel].y0;
     ui.nw.model=selectedModel;ui.nw.year=selectedYear;ui.nw.generation=generationByYear(selectedModel,selectedYear);
@@ -1483,8 +1600,8 @@ document.addEventListener("click",function(e){
     return;
   }
   if(a==="car"){S.active=id;ui.edit=null;ui.reset=false;ui.del=false;ui.adding=false;ui.settings=false;save();}
-  else if(a==="add"){ui.adding=true;ui.addStep=1;ui.settings=false;ui.customizing=false;ui.search="";ui.country="";ui.brand="";var addGeneration=generationByYear("solaris",M.solaris.y0);ui.nw={model:"solaris",generation:addGeneration,engine:firstEng("solaris",addGeneration),year:M.solaris.y0};}
-  else if(a==="addok"){var n=ui.nw,k="c"+Date.now();S.cars[k]=blank(n.model,n.engine,n.year,n.generation);S.active=k;ui.adding=false;ui.settings=false;save();}
+  else if(a==="add"){ui.adding=true;ui.addStep=1;ui.settings=false;ui.customizing=false;ui.search="";ui.country="";ui.brand="";ui.vin="";ui.vinResult="";ui.vinSearching=false;var addGeneration=generationByYear("solaris",M.solaris.y0);ui.nw={model:"solaris",generation:addGeneration,engine:firstEng("solaris",addGeneration),year:M.solaris.y0,vin:""};}
+  else if(a==="addok"){var n=ui.nw,vinForNewCar=normalizeVin(n.vin!=null?n.vin:ui.vin);if(vinForNewCar&&!validVin(vinForNewCar)){window.alert("VIN должен содержать 17 латинских букв и цифр; буквы I, O и Q не используются.");return;}var k="c"+Date.now(),newCar=blank(n.model,n.engine,n.year,n.generation);newCar.vin=vinForNewCar;S.cars[k]=newCar;S.active=k;ui.adding=false;ui.settings=false;save();}
   else if(a==="customMode"){ui.customizing=true;}
   else if(a==="catalogMode"){ui.customizing=false;}
   else if(a==="customSave"){
@@ -1512,8 +1629,10 @@ document.addEventListener("click",function(e){
       priceMin:lo===""?0:Number(lo),priceMax:hi===""?0:Number(hi)
     };
     if(!data.name){error.textContent="Укажите марку и модель автомобиля.";return;}
+    var customVin=normalizeVin(document.getElementById("custom-vin").value);
+    if(customVin&&!validVin(customVin)){error.textContent="VIN должен содержать 17 латинских букв и цифр; буквы I, O и Q не используются.";return;}
     var key="custom"+Date.now();registerCustom(key,data);
-    var customCar=blank(key,"custom",data.year);customCar.customModel=data;S.cars[key]=customCar;S.active=key;
+    var customCar=blank(key,"custom",data.year);customCar.vin=customVin;customCar.customModel=data;S.cars[key]=customCar;S.active=key;
     ui.adding=false;ui.customizing=false;save();
   }
   else if(a==="edit"){ui.edit=id;}
@@ -1537,6 +1656,8 @@ document.addEventListener("change",function(e){
   var f=e.target.dataset.f;if(!f)return;
   if(f==="photos"){addPhotos(e.target.files);e.target.value="";return;}
   var v=e.target.value,c=car(),n=ui.nw;
+  if(f==="addVin"){ui.vin=v;return;}
+  if(f==="newVin"){n.vin=v;return;}
   if(f==="countryFilter"){
     ui.country=v;
     if(ui.brand&&availableBrands().indexOf(ui.brand)===-1)ui.brand="";
@@ -1567,6 +1688,8 @@ document.addEventListener("change",function(e){
   else if(f==="engine")c.engine=v;
   save();render();});
 document.addEventListener("input",function(e){
+  if(e.target.dataset.f==="addVin"){ui.vin=e.target.value;return;}
+  if(e.target.dataset.f==="newVin"){if(ui.nw)ui.nw.vin=e.target.value;return;}
   if(e.target.dataset.f==="modelSearch"){
     ui.search=e.target.value;
     var cards=document.querySelector(".model-cards"),keys=matchingModels();
