@@ -69,6 +69,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .log div{padding:9px 14px;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px}
 .log div:first-child{border-top:0}
 .themebtn{float:right;font-size:14px;padding:6px 12px;min-height:36px}
+.support-card{display:grid;gap:12px}
+.support-card .row{margin-top:0}
+.support-card .card-number{font-size:18px;font-weight:800;letter-spacing:1.2px;overflow-wrap:anywhere}
+.support-card a.btn{text-decoration:none;text-align:center}
 .brand{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
 .brand-mark{width:38px;height:38px;flex:none;color:var(--amber)}
 .brand h1{margin:0}
@@ -570,14 +574,20 @@ function photosSection(c){
     (photos.length?'<div class="photo-grid">'+photos.map(function(photo,i){return '<div class="photo-card"><img src="'+photo+'" alt="Фото автомобиля '+(i+1)+'"><button class="btn ghost" data-a="photoDelete" data-index="'+i+'">Удалить фото</button></div>';}).join("")+'</div>':'<p class="meta">Пока фотографий нет.</p>')+
     '<div class="row"><label class="photo-upload">+ Добавить фотографии<input type="file" accept="image/*" multiple data-f="photos"></label></div>';
 }
+function supportSection(){
+  return '<h2>Благодарность и пожелания</h2><section class="card support-card">'+
+    '<div class="item"><span class="meta">Поддержать проект переводом на карту</span><div class="card-number" id="support-card-number">2204 3110 0935 8483</div><div class="row"><button class="btn ghost" data-a="copyCard" data-card="2204311009358483">Скопировать номер карты</button></div></div>'+
+    '<div class="item"><span class="meta">Поддержка и предложения по приложению</span><div class="row"><a class="btn" href="https://t.me/WP1703" target="_blank" rel="noopener noreferrer">Написать в Telegram @WP1703</a></div></div>'+
+    '</section>';
+}
 function render(){
   var id=S.active,h="";
   document.getElementById("seg").innerHTML=Object.keys(S.cars).map(function(k){var x=S.cars[k],mm=M[x.model];
     return '<button data-a="car" data-id="'+k+'" aria-pressed="'+(k===id&&!ui.adding)+'"><b>'+escapeHtml(mm.n)+'</b><span>'+x.year+" · "+escapeHtml(mm.e[x.engine].t)+'</span></button>';}).join("")+
     '<button data-a="add" aria-pressed="'+ui.adding+'"><b>+ Добавить</b><span>другая машина</span></button>';
-  if(ui.adding){document.getElementById("app").innerHTML=addForm();return;}
+  if(ui.adding){document.getElementById("app").innerHTML=addForm()+supportSection();return;}
   if(!car()){
-    document.getElementById("app").innerHTML='<section class="hero empty-state"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M12 30.5 17 17a6 6 0 0 1 5.6-3.8h18.8A6 6 0 0 1 47 17l5 13.5A7 7 0 0 1 58 37v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3H16v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V37a7 7 0 0 1 6-6.5ZM18 30h28l-4-11H22l-4 11Zm-5 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm38 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 51h30v5H17z"/></svg><h2>Ваш гараж пока пуст</h2><p>Добавьте автомобиль, чтобы отмечать обслуживание и хранить его фотографии.</p><button class="btn" data-a="add">Добавить автомобиль</button></section>';
+    document.getElementById("app").innerHTML='<section class="hero empty-state"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M12 30.5 17 17a6 6 0 0 1 5.6-3.8h18.8A6 6 0 0 1 47 17l5 13.5A7 7 0 0 1 58 37v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3H16v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V37a7 7 0 0 1 6-6.5ZM18 30h28l-4-11H22l-4 11Zm-5 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm38 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 51h30v5H17z"/></svg><h2>Ваш гараж пока пуст</h2><p>Добавьте автомобиль, чтобы отмечать обслуживание и хранить его фотографии.</p><button class="btn" data-a="add">Добавить автомобиль</button></section>'+supportSection();
     return;
   }
   var c=car(),m=M[c.model],e=m.e[c.engine];
@@ -612,6 +622,7 @@ function render(){
     return w+'</div>';}).join("")+'</div>';
   h+='<h2>Журнал</h2><div class="card"><div class="spec"><span>Указанные расходы</span><span>'+fmt(c.expenses||0)+' ₽</span></div><div class="log">'+(c.log.length?c.log.slice(0,10).map(function(l){return '<div><span>'+l.t+'</span><span>'+fmt(l.km)+' км · '+ruDate(l.date)+(l.cost!=null?' · '+fmt(l.cost)+' ₽':'')+'</span></div>';}).join(""):'<div><span>Пока пусто. Отметьте первую работу.</span></div>')+'</div></div>';
   h+='<p class="note">Расход, объёмы масла, интервалы и списки поломок — ориентиры из открытых данных и опыта владельцев, не заводской паспорт. Сверяйтесь с сервисной книжкой и щупом. Данные хранятся только в этом браузере.</p>';
+  h+=supportSection();
   h+='<div class="row">'+(ui.reset?'<button class="btn" style="background:var(--bad)" data-a="reset2">Да, стереть все данные</button><button class="btn ghost" data-a="cancel">Не стирать</button>':'<button class="btn ghost" data-a="reset1">Сбросить данные</button>')+
      (ui.del?'<button class="btn" style="background:var(--bad)" data-a="del2">Да, убрать эту машину</button><button class="btn ghost" data-a="cancel">Оставить</button>':'<button class="btn ghost" data-a="del1">Убрать эту машину</button>')+'</div>';
   document.getElementById("app").innerHTML=h;}
@@ -651,6 +662,32 @@ function addPhotos(fileList){
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id,c=car();
   if(a==="theme"){var r=document.documentElement,dark=getComputedStyle(r).colorScheme==="dark";r.setAttribute("data-theme",dark?"light":"dark");return;}
+  if(a==="copyCard"){
+    var card=b.dataset.card,textarea;
+    function copied(){
+      b.textContent="Номер скопирован";
+      window.setTimeout(function(){b.textContent="Скопировать номер карты";},1800);
+    }
+    function fallback(){
+      textarea=document.createElement("textarea");
+      textarea.value=card;
+      textarea.setAttribute("readonly","");
+      textarea.style.position="fixed";
+      textarea.style.opacity="0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try{
+        var success=document.execCommand("copy");
+        copied();
+        if(!success)window.prompt("Номер карты:",card);
+      }catch(err){window.prompt("Номер карты:",card);}
+      textarea.remove();
+    }
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(card).then(copied).catch(fallback);
+    }else{fallback();}
+    return;
+  }
   if(a==="car"){S.active=id;ui.edit=null;ui.reset=false;ui.del=false;ui.adding=false;save();}
   else if(a==="add"){ui.adding=true;ui.customizing=false;ui.search="";ui.country="";ui.nw={model:"solaris",engine:"1.4",year:M.solaris.y0};}
   else if(a==="addok"){var n=ui.nw,k="c"+Date.now();S.cars[k]=blank(n.model,n.engine,n.year);S.active=k;ui.adding=false;save();}
