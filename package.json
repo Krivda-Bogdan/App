@@ -1,0 +1,13 @@
+{
+  "name": "moy-garazh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Мой гараж: напоминалка по ТО и данные об автомобилях",
+  "dependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/core": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
+}
