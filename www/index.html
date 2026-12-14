@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .part-number{font-weight:700;letter-spacing:.3px;overflow-wrap:anywhere}
 .log div{padding:9px 14px;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;gap:10px}
 .log div:first-child{border-top:0}
-.themebtn{float:right;font-size:14px;padding:6px 12px;min-height:36px}
+.settingsbtn{float:right;font-size:14px;padding:6px 12px;min-height:36px}
 .support-card{display:grid;gap:12px}
 .support-card .row{margin-top:0}
 .support-card .card-number{font-size:18px;font-weight:800;letter-spacing:1.2px;overflow-wrap:anywhere}
@@ -164,7 +164,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   </div>
 </div>
 <main>
-  <button class="btn ghost themebtn" data-a="theme" aria-label="Сменить тему">Тема</button>
+  <button class="btn ghost settingsbtn" data-a="settings" aria-label="Открыть настройки">Настройки</button>
   <div class="brand">
     <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M12 30.5 17 17a6 6 0 0 1 5.6-3.8h18.8A6 6 0 0 1 47 17l5 13.5A7 7 0 0 1 58 37v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3H16v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V37a7 7 0 0 1 6-6.5ZM18 30h28l-4-11H22l-4 11Zm-5 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm38 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 51h30v5H17z"/></svg>
     <h1>Мой гараж</h1>
@@ -449,7 +449,7 @@ var TP={i30:["Стойки стабилизатора дешёвые: при с�
 function tips(c){var m=M[c.model],e=m.e[c.engine],L=(TP[c.model]||[]).slice();
  L.push(e.b?"Ремень ГРМ меняйте комплектом: ремень, ролики и помпа. На некоторых моторах обрыв гнёт клапаны.":"Цепь ГРМ любит свежее масло: не растягивайте интервал замены.");
  L.push("Раз в месяц проверяйте уровень масла и антифриза: на пробеге мотор может понемногу расходовать масло.","Перед долгой поездкой проверьте тормоза, шины и давление.");return L;}
-var KEY="garageTO.v1",S,ui={edit:null,reset:false,adding:false,customizing:false,del:false,nw:null,search:"",country:""};
+var KEY="garageTO.v1",THEME_KEY="garageTO.theme",S,ui={edit:null,reset:false,adding:false,customizing:false,settings:false,del:false,nw:null,search:"",country:""};
 function today(){var d=new Date();return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
 function p2(n){return (n<10?"0":"")+n;}
 function blank(m,e,y){return {model:m,engine:e,year:y,odo:null,kmm:1000,severe:false,done:{},log:[],expenses:0,photos:[]};}
@@ -468,6 +468,8 @@ function load(){var s=null;try{s=JSON.parse(localStorage.getItem(KEY));}catch(x)
   return s;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true;}catch(x){return false;}}
 S=load();
+var savedTheme=localStorage.getItem(THEME_KEY);
+if(savedTheme==="light"||savedTheme==="dark")document.documentElement.setAttribute("data-theme",savedTheme);
 function car(){return S.cars[S.active];}
 function fmt(n){return Number(n).toLocaleString("ru-RU");}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -580,14 +582,21 @@ function supportSection(){
     '<div class="item"><span class="meta">Поддержка и предложения по приложению</span><div class="row"><a class="btn" href="https://t.me/WP1703" target="_blank" rel="noopener noreferrer">Написать в Telegram @WP1703</a></div></div>'+
     '</section>';
 }
+function settingsSection(){
+  var dark=document.documentElement.getAttribute("data-theme")==="dark"||
+    (!document.documentElement.hasAttribute("data-theme")&&getComputedStyle(document.documentElement).colorScheme==="dark");
+  return '<section class="hero"><h2>Настройки</h2><div class="card"><div class="item"><div class="ih"><b>Тема</b><span class="meta">'+(dark?"Тёмная":"Светлая")+'</span></div><div class="act"><button class="btn ghost" data-a="theme">'+(dark?"Включить светлую":"Включить тёмную")+'</button></div></div></div></section>'+
+    supportSection()+'<div class="row"><button class="btn ghost" data-a="settingsClose">Назад</button></div>';
+}
 function render(){
   var id=S.active,h="";
   document.getElementById("seg").innerHTML=Object.keys(S.cars).map(function(k){var x=S.cars[k],mm=M[x.model];
     return '<button data-a="car" data-id="'+k+'" aria-pressed="'+(k===id&&!ui.adding)+'"><b>'+escapeHtml(mm.n)+'</b><span>'+x.year+" · "+escapeHtml(mm.e[x.engine].t)+'</span></button>';}).join("")+
     '<button data-a="add" aria-pressed="'+ui.adding+'"><b>+ Добавить</b><span>другая машина</span></button>';
-  if(ui.adding){document.getElementById("app").innerHTML=addForm()+supportSection();return;}
+  if(ui.settings){document.getElementById("app").innerHTML=settingsSection();return;}
+  if(ui.adding){document.getElementById("app").innerHTML=addForm();return;}
   if(!car()){
-    document.getElementById("app").innerHTML='<section class="hero empty-state"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M12 30.5 17 17a6 6 0 0 1 5.6-3.8h18.8A6 6 0 0 1 47 17l5 13.5A7 7 0 0 1 58 37v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3H16v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V37a7 7 0 0 1 6-6.5ZM18 30h28l-4-11H22l-4 11Zm-5 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm38 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 51h30v5H17z"/></svg><h2>Ваш гараж пока пуст</h2><p>Добавьте автомобиль, чтобы отмечать обслуживание и хранить его фотографии.</p><button class="btn" data-a="add">Добавить автомобиль</button></section>'+supportSection();
+    document.getElementById("app").innerHTML='<section class="hero empty-state"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M12 30.5 17 17a6 6 0 0 1 5.6-3.8h18.8A6 6 0 0 1 47 17l5 13.5A7 7 0 0 1 58 37v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-3H16v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V37a7 7 0 0 1 6-6.5ZM18 30h28l-4-11H22l-4 11Zm-5 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm38 0a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 51h30v5H17z"/></svg><h2>Ваш гараж пока пуст</h2><p>Добавьте автомобиль, чтобы отмечать обслуживание и хранить его фотографии.</p><button class="btn" data-a="add">Добавить автомобиль</button></section>';
     return;
   }
   var c=car(),m=M[c.model],e=m.e[c.engine];
@@ -622,7 +631,6 @@ function render(){
     return w+'</div>';}).join("")+'</div>';
   h+='<h2>Журнал</h2><div class="card"><div class="spec"><span>Указанные расходы</span><span>'+fmt(c.expenses||0)+' ₽</span></div><div class="log">'+(c.log.length?c.log.slice(0,10).map(function(l){return '<div><span>'+l.t+'</span><span>'+fmt(l.km)+' км · '+ruDate(l.date)+(l.cost!=null?' · '+fmt(l.cost)+' ₽':'')+'</span></div>';}).join(""):'<div><span>Пока пусто. Отметьте первую работу.</span></div>')+'</div></div>';
   h+='<p class="note">Расход, объёмы масла, интервалы и списки поломок — ориентиры из открытых данных и опыта владельцев, не заводской паспорт. Сверяйтесь с сервисной книжкой и щупом. Данные хранятся только в этом браузере.</p>';
-  h+=supportSection();
   h+='<div class="row">'+(ui.reset?'<button class="btn" style="background:var(--bad)" data-a="reset2">Да, стереть все данные</button><button class="btn ghost" data-a="cancel">Не стирать</button>':'<button class="btn ghost" data-a="reset1">Сбросить данные</button>')+
      (ui.del?'<button class="btn" style="background:var(--bad)" data-a="del2">Да, убрать эту машину</button><button class="btn ghost" data-a="cancel">Оставить</button>':'<button class="btn ghost" data-a="del1">Убрать эту машину</button>')+'</div>';
   document.getElementById("app").innerHTML=h;}
@@ -661,7 +669,17 @@ function addPhotos(fileList){
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id,c=car();
-  if(a==="theme"){var r=document.documentElement,dark=getComputedStyle(r).colorScheme==="dark";r.setAttribute("data-theme",dark?"light":"dark");return;}
+  if(a==="settings"){ui.settings=true;ui.adding=false;ui.customizing=false;render();return;}
+  if(a==="settingsClose"){ui.settings=false;render();return;}
+  if(a==="theme"){
+    var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||
+      (!r.hasAttribute("data-theme")&&getComputedStyle(r).colorScheme==="dark");
+    var theme=dark?"light":"dark";
+    r.setAttribute("data-theme",theme);
+    try{localStorage.setItem(THEME_KEY,theme);}catch(err){}
+    render();
+    return;
+  }
   if(a==="copyCard"){
     var card=b.dataset.card,textarea;
     function copied(){
@@ -688,9 +706,9 @@ document.addEventListener("click",function(e){
     }else{fallback();}
     return;
   }
-  if(a==="car"){S.active=id;ui.edit=null;ui.reset=false;ui.del=false;ui.adding=false;save();}
-  else if(a==="add"){ui.adding=true;ui.customizing=false;ui.search="";ui.country="";ui.nw={model:"solaris",engine:"1.4",year:M.solaris.y0};}
-  else if(a==="addok"){var n=ui.nw,k="c"+Date.now();S.cars[k]=blank(n.model,n.engine,n.year);S.active=k;ui.adding=false;save();}
+  if(a==="car"){S.active=id;ui.edit=null;ui.reset=false;ui.del=false;ui.adding=false;ui.settings=false;save();}
+  else if(a==="add"){ui.adding=true;ui.settings=false;ui.customizing=false;ui.search="";ui.country="";ui.nw={model:"solaris",engine:"1.4",year:M.solaris.y0};}
+  else if(a==="addok"){var n=ui.nw,k="c"+Date.now();S.cars[k]=blank(n.model,n.engine,n.year);S.active=k;ui.adding=false;ui.settings=false;save();}
   else if(a==="customMode"){ui.customizing=true;}
   else if(a==="catalogMode"){ui.customizing=false;}
   else if(a==="customSave"){
@@ -723,7 +741,7 @@ document.addEventListener("click",function(e){
     ui.adding=false;ui.customizing=false;save();
   }
   else if(a==="edit"){ui.edit=id;}
-  else if(a==="cancel"){ui.edit=null;ui.reset=false;ui.del=false;ui.adding=false;ui.customizing=false;}
+  else if(a==="cancel"){ui.edit=null;ui.reset=false;ui.del=false;ui.adding=false;ui.settings=false;ui.customizing=false;}
   else if(a==="save"){
     var km=parseInt(document.getElementById("f-km").value,10),dt=document.getElementById("f-date").value||today();
     if(isNaN(km)||km<0)return;
