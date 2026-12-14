@@ -494,7 +494,15 @@ PARTS.push(
  {models:["i30"],name:"Масляный фильтр для части двигателей Hyundai/Kia",article:"26300-35504",note:"Уточнить актуальную замену артикула по VIN и двигателю."},
  {models:["vesta"],name:"Масляный фильтр, семейство ВАЗ-2108",article:"2108-1012005-08",note:"Проверить совместимость по двигателю и резьбе."}
 );
-Object.keys(M).forEach(function(key){M[key].photoUrl="";});
+var VERIFIED_PHOTO_URLS={
+ solaris:"https://ru.wikipedia.org/wiki/Special:FilePath/2021_Hyundai_Accent_1.4_Value_(Chile)_front_view.jpg?width=400",
+ haval_jolion:"https://commons.wikimedia.org/wiki/Special:FilePath/Parked_Haval_Jolion_rear.jpg?width=400",
+ haval_h5:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_H5_II_001.jpg?width=400",
+ haval_dargo:"https://commons.wikimedia.org/wiki/Special:FilePath/Haval_Dargo_2022.jpg?width=400",
+ gac_gs8:"https://commons.wikimedia.org/wiki/Special:FilePath/Trumpchi_GS8.jpg?width=400",
+ chery_tiggo8:"https://commons.wikimedia.org/wiki/Special:FilePath/Chery_Tiggo_8_001.jpg?width=400"
+};
+Object.keys(M).forEach(function(key){M[key].photoUrl=VERIFIED_PHOTO_URLS[key]||"";});
 var PHOTO_LOOKUPS={};
 var PHOTO_WIKI_TITLES={
  logan:"Dacia Logan",polo:"Volkswagen Polo",niva:"Lada Niva",sandero:"Dacia Sandero",
